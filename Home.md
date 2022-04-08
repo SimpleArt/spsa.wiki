@@ -49,17 +49,19 @@ Trying to find its minima starting from `[1, 2, 3]` may give something similar t
 ```python
 >>> import spsa
 >>> spsa.minimize(sphere, [1, 2, 3])
-array([ 1.85936879e-24, -2.04161282e-24, -5.26222581e-24])
+array([ 3.23484811e-26, -2.33465190e-24,  1.04123278e-25])
+>>> # Results may vary.
 ```
 
 Let's try it in 100 dimensions and see what the largest component is.
 
 ```python
 >>> np.abs(spsa.minimize(sphere, range(100))).max()
-0.15408853194963304
+0.0004725157858277078
+>>> # Results may vary.
 ```
 
-This is pretty good considering the furthest component (the last one) starts at `99` and converges to `~ 0.15`.
+This is pretty good considering the furthest component (the last one) starts at `99` and converges to `~ 4.7e-4`.
 
 Regression
 -----------
@@ -117,7 +119,7 @@ plot(poly)
 
 You should end up with a graph similar to this:
 
-![Quadratic regression plot.](https://i.imgur.com/emk6SFL.jpg)
+![Quadratic regression plot.](https://i.imgur.com/Q88Z79x.jpg)
 
 Despite the fact that we've only provided an interval and the error at a random point, the polynomial regression turned out really well.
 
@@ -132,6 +134,6 @@ plot(poly)
 
 You should end up with a graph similar to this:
 
-![Cubic regression plot.](https://i.imgur.com/aNnoOlf.jpg)
+![Cubic regression plot.](https://i.imgur.com/mCdZaHL.jpg)
 
 Amazing! Apparently it turns out a cubic polynomial is a pretty solid estimate for `exp(x)` from `-1` to `1`.
